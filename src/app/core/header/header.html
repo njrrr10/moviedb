@@ -1,0 +1,20 @@
+<header class="header">
+  <div class="left">
+    <a routerLink="/home" class="logo">MovieDB</a>
+
+    <nav>
+      <a routerLink="/home">Home</a>
+      <a routerLink="/movies">Movies</a>
+      <a routerLink="/category/action">Categories</a>
+      <a routerLink="/watchlist" *ngIf="auth.isLoggedIn()">Watchlist</a>
+    </nav>
+  </div>
+
+  <div class="right">
+    <a routerLink="/login" *ngIf="!auth.isLoggedIn()">Sign In</a>
+    <span *ngIf="auth.isLoggedIn()">
+      {{ auth.username }}
+      <button (click)="logout()">Logout</button>
+    </span>
+  </div>
+</header>

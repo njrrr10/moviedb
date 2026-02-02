@@ -1,0 +1,33 @@
+<h1 class="page-title">My Watchlist</h1>
+
+<div
+  class="empty"
+  *ngIf="watchlist.getAll().length === 0"
+>
+  <p>Your watchlist is empty.</p>
+  <a routerLink="/movies">Browse movies</a>
+</div>
+
+<div class="grid" *ngIf="watchlist.getAll().length">
+  <div
+    class="card"
+    *ngFor="let movie of watchlist.getAll()"
+  >
+    <a [routerLink]="['/movie', movie.id]">
+      <img [src]="movie.poster" />
+      <span class="rating">⭐ {{ movie.rating }}</span>
+    </a>
+
+    <div class="card-info">
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.year }} • {{ movie.genre }}</p>
+
+      <button
+        class="remove"
+        (click)="watchlist.remove(movie.id)"
+      >
+        Remove
+      </button>
+    </div>
+  </div>
+</div>

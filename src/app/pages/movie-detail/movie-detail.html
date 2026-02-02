@@ -1,0 +1,34 @@
+<div
+  class="hero"
+  *ngIf="movie"
+  [style.backgroundImage]="'url(' + movie.backdrop + ')'"
+>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <img [src]="movie.poster" />
+
+    <div class="info">
+      <h1>{{ movie.title }}</h1>
+
+      <p class="meta">
+        {{ movie.year }} • {{ movie.genre }} • ⭐ {{ movie.rating }}
+      </p>
+
+      <p class="desc">{{ movie.description }}</p>
+
+      <button
+        *ngIf="auth.isLoggedIn()"
+        (click)="watchlist.isInWatchlist(movie.id)
+          ? watchlist.remove(movie.id)
+          : watchlist.add(movie)"
+      >
+        {{ watchlist.isInWatchlist(movie.id)
+          ? 'Remove from Watchlist'
+          : 'Add to Watchlist' }}
+      </button>
+
+      <a routerLink="/movies" class="back">← Back to movies</a>
+    </div>
+  </div>
+</div>

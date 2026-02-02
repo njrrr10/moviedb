@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  background: #0d0d0d;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.main {
+  padding: 30px;
+}

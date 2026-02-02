@@ -1,0 +1,26 @@
+<h1 class="page-title">Movies</h1>
+
+<div class="grid">
+  <div
+    class="card"
+    *ngFor="let movie of movies"
+  >
+    <a [routerLink]="['/movie', movie.id]">
+      <img [src]="movie.poster" />
+      <span class="rating">⭐ {{ movie.rating }}</span>
+    </a>
+
+    <div class="card-info">
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.year }} • {{ movie.genre }}</p>
+
+      <button
+        *ngIf="auth.isLoggedIn()"
+        (click)="watchlist.add(movie)"
+        [disabled]="watchlist.isInWatchlist(movie.id)"
+      >
+        {{ watchlist.isInWatchlist(movie.id) ? 'In Watchlist' : 'Add to Watchlist' }}
+      </button>
+    </div>
+  </div>
+</div>

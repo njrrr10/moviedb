@@ -1,0 +1,39 @@
+<h1 class="page-title">Categories</h1>
+
+<div class="genres">
+  <button
+    [class.active]="!selected"
+    (click)="select('')"
+  >
+    All
+  </button>
+
+  <button
+    *ngFor="let g of genres"
+    [class.active]="selected === g"
+    (click)="select(g)"
+  >
+    {{ g }}
+  </button>
+</div>
+
+<div class="grid">
+  <a
+    class="card"
+    *ngFor="let movie of filtered"
+    [routerLink]="['/movie', movie.id]"
+  >
+    <img
+  [src]="movie.poster"
+  (error)="$any($event.target).src = 'assets/poster-placeholder.jpg'"
+/>
+
+
+    <span class="rating">⭐ {{ movie.rating }}</span>
+
+    <div class="card-info">
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.year }} • {{ movie.genre }}</p>
+    </div>
+  </a>
+</div>

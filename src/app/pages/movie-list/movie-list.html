@@ -1,0 +1,16 @@
+<h1 class="title">MovieDB</h1>
+
+<div class="grid">
+  <a
+    class="card"
+    *ngFor="let movie of movies"
+    [routerLink]="['/movie', movie.id]"
+  >
+    <img [src]="movie.poster" />
+    <div class="info">
+      <h3>{{ movie.title }}</h3>
+      <p>{{ movie.year }} • {{ movie.genre }}</p>
+      <span>⭐ {{ movie.rating }}</span>
+    </div>
+  </a>
+</div>
